@@ -1,0 +1,23 @@
+{% load ajax_helpers %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Branded Celery Tasks</title>
+    {% lib_include 'ajax_helpers' 'Bootstrap' 'FontAwesome' module='ajax_helpers.includes' %}
+    {% lib_include 'datatable' module='django_datatables.includes' %}
+    {% lib_include 'Modals' module='django_modals.includes' %}
+    {{ ajax_helpers_script }}
+</head>
+<body>
+
+{# your own branding / navigation goes here #}
+<nav class="navbar navbar-dark bg-success">
+    <h4 class="text-white my-0">My Project &mdash; {{ view.page_title }}</h4>
+    <a class="text-white" href="/">Home</a>
+</nav>
+
+{{ celery_tasks_content }}
+
+</body>
+</html>

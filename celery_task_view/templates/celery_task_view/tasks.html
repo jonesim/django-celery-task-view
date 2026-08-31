@@ -1,0 +1,29 @@
+{% load ajax_helpers %}
+<!doctype html>
+
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ view.page_title }}</title>
+    {% lib_include 'ajax_helpers' 'Bootstrap' 'FontAwesome' module='ajax_helpers.includes' %}
+    {% lib_include 'datatable' module='django_datatables.includes' %}
+    {% lib_include 'Modals' module='django_modals.includes' %}
+
+    <style>
+        .header-color {
+            background-color: #00004e;
+            color: #fefefe;
+        }
+    </style>
+
+    {{ ajax_helpers_script }}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg header-color navbar-dark active-bar">
+    <h4>{{ view.page_title }}</h4>
+</nav>
+{{ celery_tasks_content }}
+
+</body>
+</html>

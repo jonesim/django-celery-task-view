@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>django-celery-task-view demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark" style="background-color:#00004e"><h4 class="text-white my-0">django-celery-task-view demo</h4></nav>
+<div class="m-4">
+    <p>Queue a demo task, then watch it on the tasks page. <code>slow_task</code> or <code>long_task</code> is the one to
+        open while it is still running - the modal updates live as the log grows.</p>
+    <table class="table w-auto">
+        {% for task in demo_tasks %}
+            <tr>
+                <td><code>{{ task.name }}</code></td>
+                <td class="text-muted">{{ task.doc }}</td>
+                <td><a class="btn btn-sm btn-primary" href="{% url 'run_task' task.name %}">Run</a></td>
+                <td><a class="btn btn-sm btn-outline-primary" href="{% url 'run_task' task.name %}?source=Second">Run on Second worker</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+    <a class="btn btn-secondary" href="{% url 'celery_task_view:celery_tasks' %}">Celery Tasks page</a>
+    <a class="btn btn-outline-secondary" href="/branded-celery-tasks/">Branded example</a>
+</div>
+</body>
+</html>

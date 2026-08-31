@@ -1,0 +1,7 @@
+Django==5.2
+django-ajax-helpers==0.0.25
+django-filtered-datatables==0.1.1
+django-nested-modals==0.0.25
+django-tab-menus==0.0.17
+celery
+redis

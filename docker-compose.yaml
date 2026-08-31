@@ -1,0 +1,35 @@
+services:
+
+ django: &django
+  build:
+   context: ./
+  volumes:
+   - ./django_examples/:/app
+   - ./celery_task_view/:/pkg/celery_task_view
+  command: bash -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8031"
+  environment:
+   - PYTHONPATH=/pkg
+  ports:
+   - 8031:8031
+
+ redis:
+   image: redis:7-alpine
+
+ # two workers on separate result-backend dbs, to demo CELERY_TASK_VIEW_SOURCES
+ celery:
+   <<: *django
+   command: celery -A django_examples worker -l info
+   environment:
+    - PYTHONPATH=/pkg
+    - CELERY_DB=0
+   ports:
+    - 80
+
+ celery_second:
+   <<: *django
+   command: celery -A django_examples worker -l info
+   environment:
+    - PYTHONPATH=/pkg
+    - CELERY_DB=1
+   ports:
+    - 80
