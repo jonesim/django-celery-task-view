@@ -1,5 +1,8 @@
-{# the All Tasks / Failures tab strip, then the task table #}
-<div class="mt-3 mx-4">{{ menus.tabs.render }}</div>
-<div class="m-4">
+{% comment %}
+The All Tasks / Failures tab strip, then the task table. No outer margins: the host template
+decides how the block sits in its own layout (see tasks.html for the standalone page).
+{% endcomment %}
+{{ menus.tabs.render }}
+<div class="mt-3">
     {{ datatable.render }}
 </div>

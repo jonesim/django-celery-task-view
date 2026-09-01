@@ -199,7 +199,8 @@ class MyCeleryTaskModal(MyPermissionModal, CeleryTaskModalMixin):   # or (Celery
 ```
 
 The template must include the ajax_helpers/datatables/modals libraries and the page script,
-then place the content wherever it fits your layout:
+then place the content wherever it fits your layout. The block carries no outer margins of its
+own (only a small gap between the tab strip and the table), so wrap it to suit your page:
 
 ```html
 {% load ajax_helpers %}
@@ -208,7 +209,9 @@ then place the content wherever it fits your layout:
 {% lib_include 'Modals' module='django_modals.includes' %}
 {{ ajax_helpers_script }}
 ...
+<div class="mt-3 mx-4">
 {{ celery_tasks_content }}
+</div>
 ```
 
 Register the subclasses with `celery_task_urlpatterns` so the tab menu and modal (which reverse
