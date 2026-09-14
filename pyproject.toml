@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-celery-task-view"
-version = "0.1.0"
+version = "0.1.1"
 description = "A Celery task monitoring page for Django that reads task results, durations and per-task logs straight from one or more Redis result backends - no extra database tables or event consumers."
 readme = "README.md"
 requires-python = ">=3.8"
